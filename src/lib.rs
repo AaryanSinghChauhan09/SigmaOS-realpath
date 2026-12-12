@@ -26,7 +26,11 @@ fn resolve_components(path: &Path, missing_ok: bool) -> io::Result<String> {
             Component::RootDir => cur.push("/"),
             Component::CurDir => {}
             Component::ParentDir => {
-                cur.pop();
+                // Lexically cancel the previous unresolved component;
+                // only pop the resolved prefix when stack is empty.
+                if stack.pop().is_none() {
+                    cur.pop();
+                }
             }
             Component::Normal(s) => stack.push(s.to_os_string()),
             Component::Prefix(_) => {}
