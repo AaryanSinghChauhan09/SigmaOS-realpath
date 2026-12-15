@@ -15,6 +15,23 @@ fn prog() -> &'static [u8] {
     PROG.get().map(|v| v.as_slice()).unwrap_or(b"realpath")
 }
 
+/// Insert the --help translation-bugs note like emit_ancillary_info:
+/// between the online-help line and "Full documentation", only when
+/// LC_MESSAGES is not an English locale.
+fn with_translation_note_bytes(mut out: Vec<u8>) -> Vec<u8> {
+    if !lc_messages_is_en() {
+        let marker = b"\nFull documentation";
+        if let Some(i) = out.windows(marker.len()).position(|w| w == marker) {
+            let tail = out.split_off(i + 1);
+            out.extend_from_slice(
+                b"Report any translation bugs to <https://translationproject.org/team/>\n",
+            );
+            out.extend_from_slice(&tail);
+        }
+    }
+    out
+}
+
 const HELP: &str = r#"Usage: %s [OPTION]... FILE...
 Print the resolved absolute file name;
 all but the last component must exist
@@ -103,6 +120,7 @@ fn usage_success() -> ! {
     } else {
         out.append(&mut m);
     }
+    let out = with_translation_note_bytes(out);
     let _ = std::io::stdout().write_all(&out);
     std::process::exit(0);
 }
