@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - realpath(1)-compatible canonical path resolver
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-realpath-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
