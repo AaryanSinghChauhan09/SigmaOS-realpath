@@ -1,6 +1,6 @@
 ---
 name: sigmaos-realpath-maintenance
-description: Maintain SigmaOS-realpath (system): realpath(1)-compatible canonical path resolver
+description: "Maintain SigmaOS-realpath (system): realpath(1)-compatible canonical path resolver"
 ---
 
 # SigmaOS-realpath Maintenance & Parity Skill
