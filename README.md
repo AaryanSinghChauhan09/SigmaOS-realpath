@@ -30,13 +30,22 @@ Full documentation <https://www.gnu.org/software/coreutils/realpath>
 or available locally via: info '(coreutils) realpath invocation'
 ```
 
-## Next milestone
-
-Maintained
-
 ## Test evidence
 
 cargo test
+
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release -- --help
+# or install: cargo install --path .
+```
+
+## What's next
+
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
 
