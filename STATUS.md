@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  realpath
+- Provides:  `realpath`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
